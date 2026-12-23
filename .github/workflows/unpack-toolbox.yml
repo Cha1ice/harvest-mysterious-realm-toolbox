@@ -1,0 +1,37 @@
+name: Import audited static toolbox
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/unpack-toolbox.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'Cha1ice/harvest-mysterious-realm-toolbox' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract only approved source bundle
+        run: |
+          echo 'd6c280c5dc2a3dff786406d809dd0ca47212f8213e6488f47e1a675e0fa604c3  hmr-toolbox-source.zip' | sha256sum -c -
+          python - <<'PY'
+          from pathlib import PurePosixPath
+          import zipfile
+          with zipfile.ZipFile('hmr-toolbox-source.zip') as z:
+              assert len(z.namelist()) == 143 and z.testzip() is None
+              for name in z.namelist():
+                  p = PurePosixPath(name)
+                  assert not p.is_absolute() and '..' not in p.parts
+                  assert p.parts[0] in {'index.html','README.md','.nojekyll','crop','recipe','assets','tests'}
+              z.extractall('.')
+          PY
+          node --test tests/crop.test.mjs
+      - name: Commit extracted source
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm hmr-toolbox-source.zip
+          git add index.html README.md .nojekyll crop recipe assets tests
+          git commit -m 'Import original calculators and unified static toolbox'
+          git push origin HEAD:main
