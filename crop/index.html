@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263e32"><meta name="description" content="饥荒联机版丰耘秘境种植表。查丰耘、棱镜、能力勋章、双极、深埋之下及原版作物的自肥配比，支持为爽而虐的季节养分修正。">
+<title>作物种植表 · 丰耘秘境</title><link rel="icon" href="./assets/giant/wheat.webp"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+<link rel="stylesheet" href="../assets/portal.css"></head>
+<body>
+<div class="hmr-portal"><div class="hmr-inner"><a class="hmr-brand" href="../"><span class="hmr-mark">丰</span><span>丰耘工具箱</span></a><nav aria-label="工具箱导航"><a href="../">首页</a><a href="../crop/" aria-current="page">种植计算器</a><a href="../recipe/" >料理与调味</a></nav></div></div>
+<a href="#content" class="skip">跳到主要内容</a>
+<header class="topbar"><div class="frame topbar-inner">
+<a class="brand" href="#planner"><span class="seal"><i data-i="wheat"></i></span>丰耘秘境</a>
+<nav aria-label="主导航"><a id="nav-planner" href="#planner" aria-current="page"><i data-i="sprout"></i>配比查询</a><a id="nav-atlas" href="#atlas"><i data-i="book-open"></i>作物图鉴</a></nav>
+<button class="help-link" type="button" data-act="help" aria-label="使用说明"><i data-i="circle-help"></i><span>使用说明</span></button></div></header>
+<main class="frame" id="content">
+<section class="hero" aria-labelledby="page-title"><div class="hero-scene" aria-hidden="true"><div class="sun-disc"></div><div class="hill far"></div><div class="hill near"></div><b class="star s1"></b><b class="star s2"></b><div class="specimens"><img class="wheat" src="./assets/plant/wheat.webp" alt=""><img class="lantern" src="./assets/plant/goldenlanternfruit.webp" alt=""><img class="berry" src="./assets/plant/blueberry.webp" alt=""></div></div>
+<div class="hero-copy"><div class="kicker"><b></b>饥荒联机版 <span>／</span> 丰耘秘境</div><h1 id="page-title">作物种植表</h1><p id="hero-sub">按季节和种子查搭配，支持 38 种作物。</p></div></section>
+<noscript>启用 JavaScript 后即可使用配比查询。</noscript>
+<section id="planner-view" aria-label="配比查询">
+<section class="panel filters" aria-labelledby="filter-title"><div class="titlebar"><h2 id="filter-title"><i data-i="sliders-horizontal"></i>种植条件</h2><button class="text-button" data-act="reset"><i data-i="rotate-ccw"></i>重置筛选</button></div>
+<div class="filter-grid"><div><div class="label" id="season-label">种植季节 <small>可多选，取交集</small></div><div id="season-bar" class="season-bar" role="group" aria-labelledby="season-label"></div></div>
+<div><span class="label">必须包含 <small>最多 3 种</small></span><button class="seed-open" id="target-select" data-act="targets" aria-haspopup="dialog"><i data-i="sprout"></i><span id="target-label">不限作物</span><span id="target-count" class="seed-count">0/3</span></button></div>
+<div><span class="label">我有的种子</span><button class="seed-open" data-act="seeds"><i data-i="bean"></i>选择种子<span id="seed-count" class="seed-count"></span></button></div></div>
+<div id="required-list" class="chip-list" hidden></div>
+<div class="filter-foot">
+  <div class="rule-switches">
+    <label class="switch"><input type="checkbox" id="include-base"><span class="track"></span>加入原版作物混种</label>
+    <label class="switch"><input type="checkbox" id="ws-enabled" aria-controls="ws-settings"><span class="track"></span>为爽而虐<span class="rate">3/9</span></label>
+  </div>
+  <div class="shortcuts"><span>跨季速选</span><div id="pair-bar" role="group" aria-label="跨季速选"></div></div>
+</div>
+<section id="ws-settings" class="ws-settings" aria-label="为爽而虐本季养分" hidden>
+  <div class="ws-main">
+    <label for="ws-reference" class="label">本季参考作物</label>
+    <span class="select-wrap">
+      <span id="ws-picture" aria-hidden="true"></span>
+      <select id="ws-reference" aria-describedby="ws-guide"><option value="">按先驱帽显示选择</option></select>
+      <i class="caret" data-i="chevron-down"></i>
+    </span>
+  </div>
+  <div class="ws-info">
+    <div id="ws-bonus" hidden>
+      <span class="label">每株每阶段额外养分 · 期望值</span>
+      <div id="ws-values" class="balance-values" aria-live="polite"></div>
+    </div>
+    <button id="ws-data" class="data-link" data-act="calibrate" hidden></button><p id="ws-guide">按高级耕作先驱帽显示的结果选择，模组和原版作物均可选。换季后请重新确认。</p>
+  </div>
+  <details id="ws-chances" hidden>
+    <summary>查看概率取整</summary>
+    <div id="ws-outcomes"></div>
+    <p>每株单独结算。小数先向下取整，再按小数部分的概率加 1。跨季筛选只检查作物是否应季，养分按上方这次选择计算。</p>
+  </details>
+</section>
+</section>
+<div class="workbench"><section class="panel results" aria-labelledby="results-title"><div class="results-top"><div class="count-title"><h2 id="results-title"><i data-i="list-filter"></i><span id="list-title">自肥搭配</span></h2><span id="result-count" class="count-pill" role="status"></span></div><div id="kind-bar" class="segmented" role="group" aria-label="搭配种数和比例"></div></div>
+<div class="ws-modes" id="ws-modes" hidden>
+  <div class="segmented" role="group" aria-label="为爽计算方式">
+    <button type="button" data-act="ws-view" data-val="adjusted">期望配平</button>
+    <button type="button" data-act="ws-view" data-val="compare">原配比对照</button>
+  </div>
+  <span id="ws-mode-note"></span>
+</div>
+<button id="estimate-note" class="data-link" data-act="calibrate" hidden></button><div class="result-header" aria-hidden="true"><span>作物组合<small class="mobile-hint"> · 点开看地块</small></span><span>最简配比</span><span>共同应季</span></div><div id="results-list"></div><div id="pagination"></div></section>
+<aside id="plot-desktop" class="panel plot-aside" aria-label="所选搭配的地块预览"></aside>
+<label class="mobile-cap">每块地的容量 <span class="select-wrap"><select data-capacity aria-label="每块地的容量"><option value="9">九格田</option><option value="10">十格田</option></select><i data-i="chevron-down" class="caret"></i></span></label></div></section>
+<section id="atlas-view" class="panel atlas" aria-label="作物图鉴" hidden><div class="atlas-toolbar"><h2><i data-i="book-open"></i>作物图鉴</h2><label class="search"><i data-i="search"></i><input id="atlas-search" type="search" aria-label="搜索作物或种子" placeholder="搜索作物、种子或别名"></label></div><div class="atlas-filters"><div id="atlas-groups" class="segmented" role="group" aria-label="模组和阵营"></div><span id="atlas-count" class="muted" role="status"></span></div><button id="cave-config" class="data-link" data-act="calibrate" hidden>校准洞穴作物三肥 · 标「估」的数值由轮作推算</button><p class="atlas-rule" id="atlas-rule" hidden></p><div class="atlas-head"><span>作物</span><span>适宜季节</span><span>催长剂</span><span>堆肥</span><span>粪肥</span><span>需水</span></div><div id="atlas-list"></div><p class="atlas-note"><i data-i="info"></i>数值为每株每个生长阶段的土壤变化。正数回补，负数消耗。</p></section>
+<footer><span><i data-i="wheat"></i>丰耘秘境 · 种植手册</span><div><a href="https://nnqq.com.cn/fymj" target="_blank" rel="noopener">丰耘图鉴</a><b>·</b><a href="https://hzhangxyz.github.io/dst-farming/" target="_blank" rel="noopener">原版配比表</a></div></footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title"><div id="sheet-body"></div></dialog><div id="toast" role="status" class="toast"></div>
+</body></html>
